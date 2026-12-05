@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+<title>Nash | Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<a class="skip" href="#projects">Skip to projects</a>
+
+<div class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top" id="brand"></a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="bar-actions">
+      <button class="btn small" type="button" id="themeBtn">Dark mode</button>
+      <button class="btn small" type="button" data-doc="cv">CV</button>
+      <button class="btn small" type="button" data-doc="resume">Resume</button>
+    </div>
+  </div>
+</div>
+
+<header class="wrap hero" id="top">
+  <figure class="portrait" id="portrait"></figure>
+  <div>
+    <p class="status"><span class="dot"></span><span id="availability"></span></p>
+    <h1 id="name"></h1>
+    <p class="role" id="role"></p>
+    <p class="summary" id="summary"></p>
+    <div class="actions" id="actions"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="rack" aria-label="Skills">
+      <div class="rack-head"><span>Skills rack</span><span id="rackHint">Hover a unit</span></div>
+      <ul id="rack"></ul>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+    <div class="projects" id="projectList"></div>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <ol class="timeline" id="timeline"></ol>
+  </section>
+
+  <section id="education">
+    <h2>Education and certifications</h2>
+    <ul class="plain" id="education-list"></ul>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="contact-grid">
+      <div>
+        <p id="contactText"></p>
+        <div class="icon-row" id="contactList"></div>
+        <p class="icon-info" id="contactInfo" aria-live="polite">Tap an icon to get in touch.</p>
+      </div>
+      <form class="form" id="contactForm" novalidate>
+        <div class="field"><label for="f-name">Your name</label>
+          <input id="f-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="f-email">Your email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
+        <div class="field"><label for="f-msg">Message</label>
+          <textarea id="f-msg" name="message" required></textarea></div>
+        <div class="hp" aria-hidden="true"><label>Leave empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <button class="btn primary" type="submit">Send message</button>
+        <p id="formStatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><div class="foot-brand" id="footBrand"></div><p id="footAbout"></p></div>
+      <div><h3>Explore</h3><ul class="plain" id="footLinks"></ul></div>
+      <div><h3>Get in touch</h3><div class="icon-row" id="footContact"></div></div>
+    </div>
+    <div class="foot-bottom"><span id="footer"></span><a href="#top">Back to top</a></div>
+  </div>
+</footer>
+
+<dialog id="cvDialog" aria-label="Curriculum vitae">
+  <div class="cv-toolbar">
+    <div class="doc-tabs" role="group" aria-label="Document"><button class="chip" type="button" data-doc="cv">CV</button><button class="chip" type="button" data-doc="resume">Resume</button></div>
+    <a class="btn small" id="cvFileLink" hidden target="_blank" rel="noopener">Open PDF file</a>
+    <button class="btn small" type="button" id="cvPrint">Print or save as PDF</button>
+    <button class="btn small" type="button" id="cvClose">Close</button>
+  </div>
+  <div class="cv-scroll"><article class="cv" id="cvDoc"></article></div>
+</dialog>
+
+<script src="profile.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
